@@ -168,6 +168,8 @@ Read `references/settings-rules.md` when changing settings.
 
 ### 5. Create or update bank account sets
 
+Name a new set for its intended business use, including when preparing a test account. Keep testing and placeholder labels out of generated names.
+
 For create:
 
 ```json

@@ -26,6 +26,8 @@ These fields are optional because FAPI can load account defaults:
 
 Use explicit IDs only when known and requested. The backend verifies ownership.
 
+For a requested test form, use the same verified test invoice-numbering set ID for `series` and `foreign_series`. Keep the form name specific to the offer.
+
 ## Products and offer structure
 
 ### Main products

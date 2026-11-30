@@ -87,6 +87,8 @@ Ask one focused question only when the workflow is blocked by an indispensable v
 
 Do not ask for optional wording. Draft concise bump copy when the product and price are known, keeping `{price}` in the title.
 
+Name and describe the added product and offer as they would appear to a buyer, including when preparing a test. Keep names, titles, paths and copy free of testing or placeholder labels such as `Test`, `Demo` and `Modelová nabídka`.
+
 ### 2. Load the current form
 
 1. If the user supplied a form ID, call `forms_show`.

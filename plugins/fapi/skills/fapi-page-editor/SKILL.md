@@ -18,6 +18,8 @@ For an existing page, call `pages_show` with its actual ID before editing. If th
 
 For a new page, first use `funnels_list` to select an owned active funnel and check its pages for a matching existing page. Create a funnel with `funnels_create` when the user requests a new group. Pass the required `funnel_id` to `pages_create`; a new page cannot exist outside a funnel. Omitting `document` creates the starter draft. Give a requested variant or copy a distinct name. The internal page name and public SEO title are separate; empty `document.root.props.title` inherits the funnel title.
 
+Use names, titles, URL paths, headings and copy that fit the concrete offer for every new funnel, sales page or variant, including ones prepared for testing. Present the offer as it would appear to a buyer. Keep internal and public content free of testing or placeholder labels such as `Test`, `Testovací`, `Demo`, `Ukázka` and `Modelová nabídka`.
+
 Keep these locations distinct:
 
 | Content | Document location |
@@ -27,7 +29,7 @@ Keep these locations distinct:
 | Meta Pixel, GTM, GA4, Google Ads, TikTok, Pinterest, Sklik, ChatGPT Ads and FAPI Rewards | `root.props.tracking` |
 | Embedded checkout | `FapiForm.props.form_id` |
 
-Use an owned form resolved through `forms_list` / `forms_show` for a working checkout. If a form must be created, use the sales-form workflow. A draft placeholder is acceptable when checkout details are still missing; describe it as unfinished. Preserve the real form ID during design changes. Do not invent prices, testimonials, results, tracking IDs, or legal content.
+Use an owned form resolved through `forms_list` / `forms_show` for a working checkout. If a form must be created, use the sales-form workflow. If a required checkout is unresolved on a new page, save the page as a draft and report the pending setup in the handoff. Preserve the real form ID during design changes. Do not invent prices, testimonials, results, tracking IDs, or legal content.
 
 ## Funnels, URLs and shared settings
 

@@ -94,6 +94,8 @@ Extract known values:
 * First product details: name, price, currency, type.
 * Form/publication details: form name, thank-you URL, embed target, test/live requirement.
 
+Use the actual offer for all generated names and buyer-facing text, including when the user wants to test the sale. Keep testing and placeholder labels out of created records and pass the requested test mode to the sales-form workflow.
+
 Ask one combined question only when a write cannot be done safely because indispensable values are missing. Do not ask about optional polish.
 
 In guided onboarding, choosing to sell an e-book and then supplying its name, price, and currency is an instruction to create the product and its sales form. Continue without another general confirmation, unless the user explicitly wants only the product. Ask only about missing, unclear, unusual, or contradictory data; never substitute a missing price with zero or invent the currency.
