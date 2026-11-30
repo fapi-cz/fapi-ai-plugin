@@ -4,9 +4,11 @@ description: >-
   Use this skill when the user wants Fapilot to set up, audit, or update FAPI
   billing and invoicing basics: seller billing information, fakturační údaje,
   VAT mode, VAT rate, currency, invoice due date, proforma/payment-confirmation
-  behavior, invoice email defaults, QR invoice setting, or bank account sets.
+  behavior, invoice email defaults, QR invoice setting, bank account sets,
+  or managing account logos and signatures.
   Trigger for “nastav fakturaci”, “doplnit fakturační údaje”, “nastavit DPH”,
-  “změnit měnu”, “splatnost faktur”, “bankovní účet”, or “QR platby”. Do not
+  “změnit měnu”, “splatnost faktur”, “bankovní účet”, “QR platby”,
+  “nahraj logo”, “nahraj podpis”, “nastav výchozí logo”, “změň podpis”, or “smaž podpis”. Do not
   use for creating products, sales forms, invoices, payment gateway connections,
   or full first-sale activation.
 ---
@@ -27,6 +29,7 @@ Use this skill for:
 * Updating seller billing information.
 * Reading and selectively updating account settings for VAT, currency, due date, proforma, payment confirmation, invoice emails, QR display, and similar invoice defaults.
 * Creating or updating bank account sets for bank transfer and QR payment readiness.
+* Managing account logos and signatures, including uploads from images supplied by the user.
 * Reporting manual gaps for payment gateway setup without claiming to connect gateways.
 
 Do not use this skill for:
@@ -84,6 +87,22 @@ A bank account set groups bank accounts by currency. It can be used as an accoun
 On update, nonempty `bank_accounts` upserts supplied entries by ID or set/currency. Omitted entries remain, but omitted details on a supplied entry may be cleared. Read and merge each existing entry, preserving its ID and fields.
 
 ## Procedure
+
+### Manage logos and signatures
+
+Identify the intended FAPI account and whether the user wants a logo or a signature. For an attachment, use the local path made available by the agent's file tools. For a link, use the direct image URL or a downloaded image file. An image-only request can run independently.
+
+* Use [the bundled script](scripts/upload_account_image.py) with Python 3.10+ and Pillow 9.1+. It fits a logo within 625 × 175 px or a signature within 350 × 350 px, preserves transparency, and produces plain Base64 of a PNG in `data`. The PNG can be up to 500 KiB before encoding. Keep the encoded content out of the conversation.
+* With an authenticated MCP client, pass the dictionary returned by `prepare_account_image("logo", source)` to `logos_create`. For a signature, pass the result of `prepare_account_image("signature", source)` to `signatures_create`.
+* With direct API access and `FAPI_USERNAME` and `FAPI_API_KEY` in the environment, run `python3 upload_account_image.py logo /path/to/attachment.jpg` or `python3 upload_account_image.py signature https://example.com/signature.png` using the script's installed path. It submits the same `{"data": "…"}` JSON to `POST /logos/` or `POST /signatures/` and prints the saved ID and default state.
+
+Check that the connected MCP tool or the documented API upload is available on the target server before use. FAPI validates and saves the image and selects the first image of each type as the default. Require a successful response with the saved `id` and `is_default` before reporting completion. After an uncertain response, inspect `logos_list` or `signatures_list` before retrying.
+
+Use `logos_show` or `signatures_show` to inspect a known ID. To replace the image, send its `id` and the prepared `data` to `logos_update` or `signatures_update`.
+
+To select a default, send `{"id":123,"is_default":true}` with the selected ID to the same update tool. Use `false` to clear the selection for the current default. Omit `data` to keep the image. With direct API access, send the same `is_default` field to `PUT /logos/:id` or `PUT /signatures/:id`. Verify the returned `is_default` before reporting completion.
+
+Delete an identified image with `logos_delete` or `signatures_delete` when requested. If projects use the image, explain that the user must change those assignments before deleting it and include the project IDs from the error.
 
 ### 1. Classify the billing task
 
