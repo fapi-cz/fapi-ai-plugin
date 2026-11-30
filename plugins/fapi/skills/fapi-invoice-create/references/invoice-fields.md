@@ -28,7 +28,7 @@ Rules:
 ```json
 {
   "customer": {
-    "name": "Test Company s.r.o.",
+    "name": "Ateliér Borovice s.r.o.",
     "email": "customer@example.test",
     "ic": "12345678",
     "dic": "CZ12345678",

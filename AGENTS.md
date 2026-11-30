@@ -2,6 +2,10 @@
 
 `plugins/fapi/skills/` is the authoritative source of customer-facing skills. Update the owning skill and any references or related skills that govern the same decision; changing the Fapilot prompt alone does not update hosted skills. Preserve explicit exceptions such as audit-only requests and product-only tasks.
 
+## Names and customer-facing content
+
+Give every resource Fapilot creates a name that reflects its offer or business purpose. Present the offer as it would appear to an actual buyer, including when the user requests a test. Keep generated names, titles, URL paths and copy free of testing and placeholder labels such as `Test`, `Testovací`, `Demo`, `Ukázka` and `Modelová nabídka`. Use verified test modes for the form, payment gateway and connected systems as available and relevant to the request. Apply this rule in each affected skill so it works when the skill loads on its own.
+
 ## OpenAI publication
 
 The standard release path is `.github/workflows/publish-openai-skills.yml`: pull requests run offline checks; pushes to `main` and manual runs on `main` publish through the existing synchronizer and verify the hosted content. A merged skill change should reach Fapilot through this GitHub run without another local upload. Repair or configure this pipeline when it is missing or failing; do not substitute a manual release unless the user explicitly requests that exception.

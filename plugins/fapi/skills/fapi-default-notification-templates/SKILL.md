@@ -36,6 +36,8 @@ Treat `notification_reference_show.placeholder_groups` as the complete source of
 
 Prefer an individual message template set and reminder set per sales form when the user wants custom communication. In most FAPI setups, each sales form has its own email/reminder setup or inherits a deliberate default.
 
+Use names that fit the purpose of new sets and templates and write messages for the buyer, including when preparing for a test. Keep generated names, subjects and messages free of testing and placeholder labels.
+
 Do not edit a shared/default set when the user only asks for one form to behave differently. Create a new set from defaults, customize it, and return the new IDs for assignment to the form.
 
 Do not invent placeholders. Use placeholders returned in `placeholder_groups`, concrete dynamic IDs returned by another FAPI tool for parameterized syntax such as `{file:<id>}` or `{customField:<id>}`, or custom placeholders explicitly supplied by the user for an endpoint that accepts them.

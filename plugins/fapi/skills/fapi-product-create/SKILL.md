@@ -107,6 +107,8 @@ Determine:
 * Public and invoice descriptions.
 * Optional metadata: physical customs, subscription, Buddy, affiliate, Pohoda, custom integration parameters.
 
+Name the product after what the buyer gets and write public and invoice descriptions as for a real sale, including requests to create a product for testing. Keep generated names, codes and descriptions free of testing or placeholder labels such as `Test`, `Testovací`, `Demo`, `Ukázka` and `Modelová nabídka`.
+
 Ask one combined question only when creation cannot continue safely, typically:
 
 * Missing price.

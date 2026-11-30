@@ -81,6 +81,8 @@ Determine from the user's request and available tools:
 
 Infer a set name when absent, for example `<product or form name>`. Do not block creation only because the user did not provide a set name.
 
+Name new sets and templates after the offer and write subjects and bodies as for a real order, including test preparations. Keep testing and placeholder labels such as `Test`, `Demo` and `Modelová nabídka` out of names and customer messages.
+
 Ask one focused question only when a required business fact is missing and cannot be safely derived, for example:
 
 - The product or sales form is unclear.

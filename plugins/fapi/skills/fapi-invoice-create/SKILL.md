@@ -90,6 +90,8 @@ Determine:
 * Whether to send notifications or execute triggers.
 * Whether the invoice is connected to a form, shipping method, parent invoice, or credit-note correction.
 
+Name invoice items for the actual offer, including when preparing a test. Keep testing and placeholder labels out of generated names and descriptions. Use the supplied customer identity.
+
 Ask one combined question only when creation is blocked by missing required or tax-sensitive data:
 
 * no client ID and no email to resolve/create a client,

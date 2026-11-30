@@ -82,7 +82,9 @@ Preserve those defaults unless the user explicitly requests a different known en
 
 ### 1. Build the offer model
 
-Before writes in a multi-account, pilot, or test-scoped request, call `users_show` and match the returned account ID and identity to the user's authorized target. If UI inspection is part of the request, also confirm the UI account matches before any write. A logged-out or inaccessible UI is not a match: stop writes until verified. Never treat a form name containing “test” as isolation or invent a test-mode field.
+Before writes in a multi-account, pilot, or test-scoped request, call `users_show` and match the returned account ID and identity to the user's authorized target. If UI inspection is part of the request, also confirm the UI account matches before any write. A logged-out or inaccessible UI is not a match: stop writes until verified.
+
+Give the form and every related record a name that fits the offer. Write buyer-facing text as for a real sale, including when the user requests a test. Keep internal names, titles, URL paths and copy free of testing or placeholder labels such as `Test`, `Testovací`, `Demo`, `Ukázka` and `Modelová nabídka`. When the user delegates creative choices, choose a concrete offer and describe what the buyer receives using the known facts.
 
 Preparation authorizes only the requested catalog product and form configuration. Do not create invoices or orders, submit checkout (including preview), pay, send messages, or execute fulfillment. These require separately authorized testing with explicit scope and side effects.
 
@@ -101,7 +103,7 @@ Infer a form name when absent, for example `Objednávka – <product name>`. Do 
 
 Ask one focused question only when creation is impossible without an indispensable value, typically:
 
-* No identifiable product or offer.
+* No identifiable product or offer and no delegation to choose one.
 * Missing price or currency for a product that must be created.
 * A required external URL or undiscoverable integration/entity ID.
 
@@ -113,7 +115,7 @@ In guided first-sale onboarding, a starter choice followed by a clear product na
 
 1. Call `forms_list` with `search` set to the proposed name and a small `limit`.
 2. Compare returned names exactly; form search may be broader than an exact match.
-3. If an exact match exists, inspect it with `forms_show` and compare its products and purpose.
+3. If an exact match exists, inspect it with `forms_show` and compare its products, purpose and requested checkout mode.
 4. Reuse it only when it already represents the requested result or the user clearly refers to it.
 5. Do not silently create a second identical form. A request for “another”, “copy”, “variant”, or a distinct campaign permits a separate, clearly named form.
 
@@ -188,9 +190,11 @@ A simplified Czech tax document is appropriate only within the applicable value 
 
 When the user does not specify methods, preserve FAPI's baseline rather than inventing a gateway choice.
 
+For testing online payments, select a compatible sandbox gateway after verifying the provider-specific mode with `payment_gateways_show`. Select verified sandbox settings or an authorized isolated test connection for any integrations involved in the test. Report a missing setup step when a required test mode or connection is unavailable.
+
 For an online method:
 
-1. Resolve a compatible connected gateway.
+1. Resolve a compatible connected gateway with a verified mode for the requested checkout.
 2. Set `allow_gopay: true` and `gopay_connection`.
 3. Enable only requested methods actually supported by that connection, such as `allow_gopay_card`, `allow_gopay_wire`, `allow_gopay_gpay`, or `allow_gopay_paypal`.
 4. Verify the resolved methods after creation.
@@ -210,6 +214,8 @@ Use `by-country` unless the user explicitly requests a fixed currency or buyer c
 Use uppercase ISO 4217 codes. Check products, gateways, and bank accounts for every offered currency.
 
 #### Invoicing
+
+For a requested test form, set both `series` and `foreign_series` to the verified ID of the target account's test invoice-numbering set. This matches the form editor's test-mode switch. If the ID is unavailable, report that test-mode activation is pending and give the user the [form editor step](https://napoveda.fapi.cz/article/66-testovaci-rezim-prodejniho-formulare) to set `Režim formuláře` to `Testovací`.
 
 Keep `proforma: true` for the normal pay-before-tax-document flow unless the user explicitly wants an immediate regular invoice.
 
@@ -327,6 +333,7 @@ Verify every applicable requirement:
 * `max_width: 650`, `currency_setting: by-country`, and `reverse_charge: foreign-customers-with-valid-dic`, except for explicitly requested overrides.
 * `settings.redirect_to_order_status_page_if_error: true` for the error page.
 * Requested payment methods are resolved and available.
+* If testing was requested, verify both invoice-series IDs and the applicable gateway and integration modes.
 * Installment or recurring settings are internally consistent.
 * Buyer fields collect enough data without unnecessary friction.
 * Order bump and upsell IDs are correct.

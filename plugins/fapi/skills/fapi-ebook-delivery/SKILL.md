@@ -7,6 +7,8 @@ description: Připrav prodej e-booku nebo jiného elektronického souboru a jeho
 
 Při onboardingu po jasném zadání názvu, ceny a měny rovnou vytvoř produkt a navázaný formulář pomocí `fapi-product-create` a `fapi-sales-form-create`. Výslovný požadavek jen na produkt respektuj. Již vyjasněný záměr nepotvrzuj znovu; doptávej se pouze na skutečně chybějící nebo rozporný údaj. E-book je obvykle `electronic-publication`, jiné digitální materiály mohou být `electronic-service` podle skutečného obsahu. Výslovně sdělený daňový režim ulož před vytvořením přes postup `fapi-billing-setup`.
 
+I při přípravě na testování pojmenuj e-book, formulář a související položky podle obsahu nabídky a piš texty pro kupujícího. Vynech v názvech i textech označení jako „Test“, „Demo“, „Ukázka“ a „Modelová nabídka“. Požadavek na testování předej skillu formuláře jako nastavení režimu.
+
 ## Materiál přímo u produktu
 
 Výchozí cesta je nahrát soubor v Prodej → Produkty → úprava produktu. FAPI jej po zaplacení nestornované objednávky zpřístupní na jejím přehledu a přes odkazy v HTML e-mailu. Použij `notification_reference_show` k ověření zástupných symbolů: odkazy mohou být součástí `{items}` / `{itemsList}`, samostatný seznam materiálů poskytuje `{downloads}` / `{downloadsList}`.

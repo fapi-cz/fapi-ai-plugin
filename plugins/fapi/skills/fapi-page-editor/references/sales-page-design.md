@@ -4,7 +4,7 @@ Adapted from Super's site-agent design workflow. The palette data and critique p
 
 ## Establish the offer and choose a direction
 
-Use the request, existing page, owned product and form to establish what is sold, to whom, the useful outcome, what the buyer receives, the known price and terms, and the next action. Ask only for a missing fact that blocks the requested result. An unknown price or delivery term stays unknown; a draft must identify an unfinished checkout. Do not turn ordinary expectations about the industry into facts about this seller.
+Use the request, existing page, owned product and form to establish what is sold, to whom, the useful outcome, what the buyer receives, the known price and terms, and the next action. Ask only for a missing fact that blocks the requested result. Omit unverified prices and delivery terms. Report any unfinished checkout in the handoff. Do not turn ordinary expectations about the industry into facts about this seller.
 
 Inventory the details that distinguish this offer: the actual product, a particular teaching method, supplied examples, the author's experience, a place, material, format or constraint. Make one of these carry the composition. Write the idea in a sentence: “On this page, [a real detail of this offer] becomes [the organizing device].” If replacing the seller's name with a competitor's leaves the idea unchanged, find a more specific detail. When the brief is sparse, use a clear factual design rather than inventing a story.
 
