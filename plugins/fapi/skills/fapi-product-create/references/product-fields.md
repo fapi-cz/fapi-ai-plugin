@@ -44,7 +44,7 @@ Rules:
 | `allow_change_count` | Buyer can change quantity | Usually true for physical goods, false/omitted for fixed digital offers. |
 | `type` | Product type | Choose deliberately from MCP enum. |
 | `disable_discount` | Discount codes do not apply | Use only when requested. |
-| `metadata.allow_contract_withdrawal` | Whether the customer has the right to withdraw from the contract for the product | Keep true unless a legal exception clearly applies. |
+| `metadata.allow_contract_withdrawal` | Product eligibility for the FAPI withdrawal flow | Default to false on new electronic products and honor an explicit value. |
 
 ## Product types
 
@@ -130,7 +130,7 @@ Use metadata only when the user requirement or existing account pattern justifie
 
 `metadata.allow_contract_withdrawal` controls whether the product should participate in the contract-withdrawal flow.
 
-Preserve the current MCP default `true` by leaving the field absent on create, including digital products. Set `false` only on an explicit, legally grounded instruction establishing an applicable exclusion and its conditions. Do not infer consent, early performance or required notice from an e-book/course name. If the legal basis is unclear, omit the field or ask only when the user requests an exemption. On update, preserve the stored value or its absence when replacing metadata; do not silently reset it.
+Send `false` by default when creating an `electronic-service`, `electronic-publication`, or `electronic-period-publication` product. Use an explicit value when supplied. Apply the MCP default to other types unless an applicable exception is confirmed. Before activating immediate digital delivery to consumers, verify express consent and notice about losing the withdrawal right. Use `true` for offers where the right applies. Preserve the stored value when replacing metadata during updates. [Czech Trade Inspection guidance](https://coi.gov.cz/faq/9-odstoupeni-od-smlouvy-do-14-dnu-u-digitalniho-obsahu/)
 
 * Common exceptions come from § 1837 of the Czech Civil Code, for example fully performed services with prior explicit consent and notice, started digital-content delivery with prior explicit consent and notice, custom-made goods, perishable goods, opened sealed hygiene goods, newspapers or periodicals outside subscriptions, and leisure or accommodation tied to a specific date.
 
