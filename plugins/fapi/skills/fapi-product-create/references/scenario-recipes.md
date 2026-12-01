@@ -19,7 +19,7 @@ Use for online courses, recordings, templates, downloads, software access, and m
 
 Use `electronic-publication` for a one-time e-book or electronic publication.
 
-For digital services and e-books, omit `metadata.allow_contract_withdrawal` to preserve the MCP default `true`. Set it to `false` only on an explicit, legally grounded instruction; a digital product name does not establish consent or a legal exclusion.
+For new electronic services and e-books, send `metadata.allow_contract_withdrawal: false` by default. Use the explicit value for offers where the user or sales conditions require a different setting. See [contract withdrawal](product-fields.md#contract-withdrawal) before activating consumer sales.
 
 ## Service
 
@@ -100,7 +100,7 @@ Use product periodicity only when the product itself should be periodic.
 
 Recurring billing still needs form configuration later.
 
-For recurring electronic publications and similar digital access, also omit `metadata.allow_contract_withdrawal` unless an explicit, legally grounded instruction justifies an exemption.
+For new recurring electronic publications and digital access, send the electronic-product default `metadata.allow_contract_withdrawal: false`. Use the explicit value when supplied.
 
 For non-digital product types, recurring access alone is not enough to disable `metadata.allow_contract_withdrawal`.
 

@@ -193,7 +193,7 @@ Key constraints:
 
 * Physical products shipped abroad may need `metadata.english_name`, `metadata.country_of_origin`, and `metadata.harmonized_system_code`.
 * `metadata.affiliate_commission*` belongs only to FAPI Rewards or an explicit affiliate setup.
-* `metadata.allow_contract_withdrawal` controls product eligibility for the withdrawal flow. The current MCP default is `true`; omit it unless an explicit, legally grounded instruction justifies changing it. Product type alone is not a legal exemption.
+* `metadata.allow_contract_withdrawal` controls product eligibility for the FAPI withdrawal flow. For new electronic products, send the default specified below and honor any explicit value for the product.
 * `metadata.buddy_metadata.messages_count` belongs only to a Buddy delivery requirement.
 * `metadata.subscription` and `metadata.subscription_level` require stable names and codes.
 * On update, sending `prices` replaces the stored price list. Sending `metadata` replaces the stored metadata object. Sending `triggers` replaces the trigger list.
@@ -207,14 +207,11 @@ Current product MCP tools cannot upload or list attached product files. Create a
 
 ### 5a. Decide contract-withdrawal carefully
 
-Use `metadata.allow_contract_withdrawal: false` only when the legal regime clearly excludes withdrawal.
+For new `electronic-service`, `electronic-publication`, and `electronic-period-publication` products, send `metadata.allow_contract_withdrawal: false` by default. An explicit setting for the product takes precedence. For other types, preserve the MCP default unless the user specifies an applicable exception.
 
-Practical guardrails:
+Before starting consumer sales with immediate digital delivery, check the applicable withdrawal conditions, including express consent to immediate supply and notice that the withdrawal right will be lost. Set the flag to `true` when the offer retains that right. [Czech Trade Inspection guidance on digital content](https://coi.gov.cz/faq/9-odstoupeni-od-smlouvy-do-14-dnu-u-digitalniho-obsahu/)
 
-* Leave the field absent on create to preserve the MCP default `true`, including for `electronic-service`, `electronic-publication`, and `electronic-period-publication`.
-* Do not infer consent, early performance, required notice, or a legal exclusion from a name such as “online course”, “membership”, “ebook”, or “electronic magazine”.
-* Set `false` only on an explicit, legally grounded instruction establishing the applicable exclusion and its conditions; do not generate consent or legal wording.
-* On update, omit `metadata` if no metadata change is requested. If changing another metadata key, preserve the existing withdrawal value or its absence in the full replacement object; do not silently reset it.
+On update, omit `metadata` if no metadata change is requested. When updating another metadata key, preserve the existing withdrawal value in the full replacement object.
 * Typical cases where withdrawal may be unavailable are the exceptions in § 1837 of the Czech Civil Code, especially fully performed services with prior explicit consent and notice, digital content not delivered on a tangible medium after performance has started with prior explicit consent and notice, custom-made goods, perishable goods, sealed hygiene goods after opening, newspapers or periodicals outside subscriptions, and leisure or accommodation services tied to a specific date.
 * From 19 June 2026, if the contract was concluded through an online interface and the customer does have the withdrawal right, the merchant must also support an online withdrawal flow in that interface.
 
@@ -222,7 +219,7 @@ Practical guardrails:
 
 For creation:
 
-1. Call `item_templates_create`.
+1. Call `item_templates_create`. For a SimpleShop migration, let FAPI assign the product code and store the source ID in `metadata.custom_params.old_simpleshop_id`.
 2. Capture `item_template_id`.
 
 For update:
