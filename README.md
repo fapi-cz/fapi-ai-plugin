@@ -8,6 +8,7 @@ Authentication uses OAuth. The repository does not contain API tokens, usernames
 
 - `fapi-account-activation` — prepare an account for its first sale.
 - `fapi-billing-setup` — configure billing identity, VAT, currency, invoice defaults, and bank accounts.
+- `fapi-bulk-discount-codes` — create up to 500 discount codes in one run through a host with programmatic FAPI MCP access.
 - `fapi-ebook-delivery` — prepare e-book sales and native product-file delivery after payment.
 - `fapi-default-notification-templates` — work safely with default notification and reminder templates.
 - `fapi-invoice-create` — create and verify invoices, proformas, simplified invoices, and credit notes.
