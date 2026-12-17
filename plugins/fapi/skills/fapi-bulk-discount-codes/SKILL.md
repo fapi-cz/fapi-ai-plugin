@@ -1,46 +1,49 @@
 ---
 name: fapi-bulk-discount-codes
-description: Create up to 500 FAPI discount codes in one batch with a script that calls the FAPI API directly. Use when a customer requests hromadné slevové kódy, including single-use codes, reuse limits, or percentage and fixed-amount promotions with expiry.
+description: Create up to 500 FAPI discount codes in one batch with the discount_codes_generate MCP tool. Use when a customer requests hromadné slevové kódy, including single-use codes, reuse limits, or percentage and fixed-amount promotions with expiry.
 ---
 
 # Create a batch of FAPI discount codes
 
-Run [the batch script](scripts/create_discount_codes.py) once in the shell. It calls the FAPI API `POST /discount-codes/` for each code and writes the created codes to a CSV file. Do not create the codes one by one with MCP tools.
+Create the whole batch with one `discount_codes_generate` call. FAPI generates the random codes, assigns them to the sales forms and returns them. Do not create the codes one by one with `discount_codes_create`.
 
 ## Gather the batch settings
 
 Use the settings the customer already supplied and ask for the missing ones together.
 
-- Resolve the target sales forms to IDs with `forms_list` or `forms_show`. A code is usable on its assigned forms. Creating these assignments enables discount codes on those forms.
-- Accept a count from 1 to 500. For a larger request, ask for a count within the limit.
-- Get the percentage (up to one decimal place) or amounts by currency. For a fixed amount, confirm whether it includes VAT and check the target forms' currencies.
-- Confirm the per-code usage limit and expiry: `--maximum-use 1` for single use, a higher number for multiple uses, or `--unlimited-use`. Set `--end-date` for expiry and `--begin-date` when the customer specifies a start date.
-- Use a descriptive batch name that reflects the promotion. If requested, set a code prefix of up to 10 ASCII letters, digits, hyphens, or underscores. The script adds a unique random suffix.
+- Resolve the target sales forms to IDs with `forms_list` or `forms_show` and pass them in `assignFormIds`. A code is usable on its assigned forms. FAPI enables discount codes on those forms.
+- Accept a `count` from 1 to 500. For a larger request, ask for a count within the limit or create several batches with the customer's consent.
+- Get the percentage (`type: "percent"`, `percentDiscount`) or amounts by currency (`type: "cash"`, `discountAmounts`, for example `{ "CZK": 500 }`). For a fixed amount, confirm whether it includes VAT (`includingVat`) and check the target forms' currencies.
+- Confirm the per-code usage limit and expiry:
+  - single use: `validityType: "maximum_use"`, `maximumUse: 1`;
+  - limited reuse: a higher `maximumUse`;
+  - with expiry: `validityType: "range_and_maximum_use"` with `endDate`, or `range` without a usage limit; add `beginDate` when the customer specifies a start date;
+  - unlimited: `validityType: "always"`.
+- Use a descriptive batch `name` that reflects the promotion. Each code is named `{name} - {code}`. If requested, set a `prefix` of up to 10 ASCII letters, digits, hyphens or underscores. FAPI appends 8 random characters.
 
-Run the batch after the customer authorizes creation with the resolved settings.
+Create the batch after the customer authorizes creation with the resolved settings.
 
-## Run
+## Create
 
-The script reads the FAPI API credentials from the environment: `FAPI_API_AUTHORIZATION` in Fapilot, otherwise `FAPI_USERNAME` and `FAPI_API_KEY`. Never print, ask for, or write the credentials. If the script reports that credentials are not available, tell the customer that bulk creation is not available in this environment.
-
-```bash
-python3 scripts/create_discount_codes.py \
-  --name 'Prosincová nabídka' \
-  --count 100 \
-  --prefix PROSINEC- \
-  --amount CZK=500 --including-vat \
-  --form-id 123 \
-  --maximum-use 1 \
-  --end-date 2026-12-31 \
-  --output /mnt/data/prosincova-nabidka.csv
+```json
+{
+	"count": 100,
+	"name": "Prosincová nabídka",
+	"prefix": "PROSINEC-",
+	"assignFormIds": [123],
+	"type": "cash",
+	"discountAmounts": { "CZK": 500 },
+	"includingVat": true,
+	"validityType": "range_and_maximum_use",
+	"maximumUse": 1,
+	"endDate": "2026-12-31"
+}
 ```
 
-For a percentage discount use `--percent 15` instead of `--amount` and the VAT option. Repeat `--form-id` and `--amount` for more forms or currencies.
-
-The script prints one JSON line with `requested`, `created`, `remaining` and `csv`. It retries rate-limited requests and replaces a randomly generated code that is already taken.
+The tool returns `generated_count` and `discount_codes` with each code's `id`, `code` and settings.
 
 ## Deliver
 
-For `remaining: 0`, give the customer the CSV file and a short summary of the batch settings. Do not paste all the codes into the reply.
+Summarize the batch settings and the number of generated codes. Do not paste a long list of codes into the reply. When the customer wants the codes as a file, write them to a CSV with a `code` column in the shell, for example `/mnt/data/prosincova-nabidka.csv`, and give the customer that file.
 
-If `error` is present, report the number created, the number remaining and the reason. To resume an interrupted batch, run the same command with the same `--output`. The script keeps its progress next to the CSV, verifies any code whose creation was not confirmed and creates only the remaining codes.
+If the tool returns an error, report its message. When the error lists `discount_code_ids`, those codes were created before the failure; tell the customer how many and offer to generate the remaining number.
