@@ -13,13 +13,13 @@ Use the settings the customer already supplied and ask for the missing ones toge
 
 - Resolve the target sales forms to IDs with `forms_list` or `forms_show` and pass them in `assignFormIds`. A code is usable on its assigned forms. FAPI enables discount codes on those forms.
 - Accept a `count` from 1 to 500. For a larger request, ask for a count within the limit or create several batches with the customer's consent.
-- Get the percentage (`type: "percent"`, `percentDiscount`) or amounts by currency (`type: "cash"`, `discountAmounts`, for example `{ "CZK": 500 }`). For a fixed amount, confirm whether it includes VAT (`includingVat`) and check the target forms' currencies.
+- Get the percentage (`type: "percent"`, `percentDiscount`, with at most one decimal place) or amounts by currency (`type: "cash"`, `discountAmounts`, for example `{ "CZK": 500 }`). For a fixed amount, confirm whether it includes VAT (`includingVat`) and check the target forms' currencies.
 - Confirm the per-code usage limit and expiry:
   - single use: `validityType: "maximum_use"`, `maximumUse: 1`;
   - limited reuse: a higher `maximumUse`;
   - with expiry: `validityType: "range_and_maximum_use"` with `endDate`, or `range` without a usage limit; add `beginDate` when the customer specifies a start date;
   - unlimited: `validityType: "always"`.
-- Use a descriptive batch `name` that reflects the promotion. Each code is named `{name} - {code}`. If requested, set a `prefix` of up to 10 ASCII letters, digits, hyphens or underscores. FAPI appends 8 random characters.
+- Use a descriptive batch `name` that reflects the promotion. Each code is named `{name} - {code}`. If requested, set a `prefix` of up to 10 ASCII letters, digits, hyphens or underscores. FAPI appends 8 random characters. The whole code name, including the prefix and random characters, must fit 255 characters.
 
 Create the batch after the customer authorizes creation with the resolved settings.
 
@@ -46,4 +46,4 @@ The tool returns `generated_count` and `discount_codes` with each code's `id`, `
 
 Summarize the batch settings and the number of generated codes. Do not paste a long list of codes into the reply. When the customer wants the codes as a file, write them to a CSV with a `code` column in the shell, for example `/mnt/data/prosincova-nabidka.csv`, and give the customer that file.
 
-If the tool returns an error, report its message. When the error lists `discount_code_ids`, those codes were created before the failure; tell the customer how many and offer to generate the remaining number.
+If the tool returns an error, report its message. When FAPI rejects the settings, it creates no codes; correct them and call the tool again. When the tool reports that FAPI did not confirm the requested number of codes, or the call ends without a clear result, check the existing codes with `discount_codes_list` before retrying so the customer does not get a duplicate batch.
